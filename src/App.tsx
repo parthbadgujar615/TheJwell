@@ -29,11 +29,20 @@ export default function App() {
 
   const currentPiece = VAULT_PIECES[activeVault];
 
-  // Scroll tracking & IntersectionObserver reveal
+  // Pre-warm vault images for instant 0ms tab switching
+  useEffect(() => {
+    VAULT_PIECES.forEach((piece) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = piece.image;
+    });
+  }, []);
+
+  // Scroll tracking & fast IntersectionObserver reveal
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 48);
+      setScrolled(y > 40);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setScrollPct(max > 0 ? Math.min(100, Math.round((y / max) * 100)) : 0);
     };
@@ -46,10 +55,11 @@ export default function App() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
     );
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
@@ -60,7 +70,7 @@ export default function App() {
     };
   }, []);
 
-  // Gentle mouse parallax in hero
+  // Smooth mouse parallax in hero
   const onHeroMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = heroRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -85,31 +95,31 @@ export default function App() {
         </span>
         <div className="relative h-28 w-[2px] overflow-hidden rounded-full bg-violet-900/15">
           <div
-            className="w-full rounded-full bg-gradient-to-b from-violet-500 via-fuchsia-400 to-violet-900 transition-all duration-150"
+            className="w-full rounded-full bg-gradient-to-b from-violet-500 via-fuchsia-400 to-violet-900 transition-[height] duration-100"
             style={{ height: `${scrollPct}%` }}
           />
         </div>
-        <StarSpark className="h-3.5 w-3.5 text-violet-700/70" />
+        <StarSpark className="animate-twinkle h-3.5 w-3.5 text-violet-700/75" />
       </div>
 
       {/* Floating Liquid-Glass Navigation */}
       <header
-        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
           scrolled ? 'px-4 pt-3 sm:px-6' : 'px-4 pt-5 sm:px-8'
         }`}
       >
         <nav
-          className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 py-3 transition-all duration-500 sm:px-7 ${
+          className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 py-3 transition-all duration-300 sm:px-7 ${
             scrolled
               ? 'glass-silk shadow-[0_18px_50px_-20px_rgba(45,13,89,0.28)]'
-              : 'border border-white/50 bg-white/35 backdrop-blur-md'
+              : 'border border-white/55 bg-white/40 backdrop-blur-md'
           }`}
         >
           <a
             href="#top"
             className="group flex items-center gap-2.5 text-violet-950"
           >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#240a4a] text-violet-100 transition-transform duration-500 group-hover:rotate-45">
+            <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#240a4a] text-violet-100 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-105">
               <Gem className="h-3.5 w-3.5" />
             </span>
             <span className="font-display text-xl tracking-[0.18em]">ORLUNE</span>
@@ -120,7 +130,7 @@ export default function App() {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative text-xs font-medium tracking-[0.2em] text-violet-950/75 uppercase transition-colors hover:text-violet-950 after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-violet-700 after:transition-all after:duration-300 hover:after:w-full"
+                className="relative text-xs font-medium tracking-[0.2em] text-violet-950/75 uppercase transition-colors duration-200 hover:text-violet-950 after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-violet-700 after:transition-all after:duration-200 hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -130,7 +140,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <a
               href="#vault"
-              className="hidden items-center gap-2 rounded-full bg-[#240a4a] px-5 py-2 text-[11px] font-medium tracking-[0.2em] text-violet-50 uppercase shadow-[0_10px_28px_-10px_rgba(45,13,89,0.7)] transition hover:scale-[1.03] hover:bg-[#3a1572] sm:inline-flex"
+              className="btn-sheen hidden items-center gap-2 rounded-full bg-[#240a4a] px-5 py-2 text-[11px] font-medium tracking-[0.2em] text-violet-50 uppercase shadow-[0_10px_28px_-10px_rgba(45,13,89,0.7)] transition-transform duration-200 hover:scale-[1.04] hover:bg-[#3a1572] sm:inline-flex"
             >
               Enter Vault
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -148,7 +158,7 @@ export default function App() {
 
         {/* Mobile Menu Dropdown */}
         {menuOpen && (
-          <div className="glass-silk mx-auto mt-2.5 max-w-6xl rounded-3xl p-5 md:hidden">
+          <div className="animate-vault-enter glass-silk mx-auto mt-2.5 max-w-6xl rounded-3xl p-5 md:hidden">
             <div className="flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
                 <a
@@ -177,16 +187,16 @@ export default function App() {
         {/* Layered Silk Aurora Blobs */}
         <div
           aria-hidden="true"
-          className="animate-aurora pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-[#cdb4ff]/55 blur-[110px]"
+          className="animate-aurora pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-[#cdb4ff]/58 blur-[100px]"
         />
         <div
           aria-hidden="true"
-          className="animate-aurora pointer-events-none absolute top-1/4 -right-28 h-[480px] w-[480px] rounded-full bg-[#f4c6e5]/50 blur-[120px]"
-          style={{ animationDelay: '-5s' }}
+          className="animate-aurora pointer-events-none absolute top-1/4 -right-28 h-[480px] w-[480px] rounded-full bg-[#f4c6e5]/55 blur-[110px]"
+          style={{ animationDelay: '-4s' }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/3 h-[340px] w-[640px] rounded-full bg-[#d6c2ff]/40 blur-[100px]"
+          className="animate-glow-pulse pointer-events-none absolute bottom-0 left-1/3 h-[340px] w-[640px] rounded-full bg-[#d6c2ff]/42 blur-[95px]"
         />
 
         {/* Delicate draped silk SVG wave */}
@@ -211,12 +221,12 @@ export default function App() {
         <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Typography */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-violet-800/15 bg-white/65 px-4 py-1.5 text-[11px] font-medium tracking-[0.26em] text-violet-900 uppercase backdrop-blur-md">
+            <div className="animate-hero-rise inline-flex items-center gap-2.5 rounded-full border border-violet-800/15 bg-white/70 px-4 py-1.5 text-[11px] font-medium tracking-[0.26em] text-violet-900 uppercase backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-violet-700" />
               Autumn / Nocturne Atelier
             </div>
 
-            <h1 className="font-display relative mt-7 text-[clamp(3.3rem,7.2vw,6.4rem)] leading-[0.95] font-normal tracking-[-0.025em] text-[#1c0938]">
+            <h1 className="font-display animate-hero-rise delay-1 relative mt-7 text-[clamp(3.3rem,7.2vw,6.4rem)] leading-[0.95] font-normal tracking-[-0.025em] text-[#1c0938]">
               <span className="block">Jewellery</span>
               <span className="mt-1 flex items-baseline gap-4">
                 <em className="text-iridescent font-normal italic">draped</em>
@@ -227,24 +237,24 @@ export default function App() {
               <span className="block">&amp; refracted light.</span>
             </h1>
 
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-violet-950/75 sm:text-lg">
+            <p className="animate-hero-rise delay-2 mt-7 max-w-lg text-base leading-relaxed text-violet-950/75 sm:text-lg">
               Forget warm clichés. ORLUNE reimagines haute joaillerie in iridescent lavender
               velvet, brushed platinum, and D-flawless fire engineered for twilight motion.
             </p>
 
             {/* CTA Pair */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="animate-hero-rise delay-3 mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#vault"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#210945] px-8 py-4 text-xs font-medium tracking-[0.22em] text-white uppercase shadow-[0_20px_44px_-14px_rgba(33,9,69,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3a1572]"
+                className="btn-sheen group inline-flex items-center gap-3 rounded-full bg-[#210945] px-8 py-4 text-xs font-medium tracking-[0.22em] text-white uppercase shadow-[0_20px_44px_-14px_rgba(33,9,69,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3a1572]"
               >
                 Explore The Vault
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <a
                 href="#prism"
-                className="glass-silk inline-flex items-center gap-2.5 rounded-full px-7 py-4 text-xs font-medium tracking-[0.2em] text-violet-950 uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90"
+                className="btn-sheen glass-silk inline-flex items-center gap-2.5 rounded-full px-7 py-4 text-xs font-medium tracking-[0.2em] text-violet-950 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95"
               >
                 <Sparkles className="h-3.5 w-3.5 text-violet-700" />
                 Optical Prism Lab
@@ -252,7 +262,7 @@ export default function App() {
             </div>
 
             {/* Minimal Editorial Spec Strip */}
-            <div className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-violet-900/12 pt-6">
+            <div className="animate-hero-rise delay-4 mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-violet-900/12 pt-6">
               {[
                 { val: '57', label: 'Cut Facets' },
                 { val: '950', label: 'Platinum' },
@@ -271,12 +281,12 @@ export default function App() {
           </div>
 
           {/* Right Layered 3D Orbital Showcase */}
-          <div className="relative flex min-h-[460px] items-center justify-center sm:min-h-[540px] lg:col-span-6">
+          <div className="animate-hero-portal relative flex min-h-[460px] items-center justify-center sm:min-h-[540px] lg:col-span-6">
             {/* Rotating Orbital Halo Ring */}
             <svg
               viewBox="0 0 480 480"
               aria-hidden="true"
-              className="animate-orbit pointer-events-none absolute h-[380px] w-[380px] opacity-60 sm:h-[490px] sm:w-[490px]"
+              className="animate-orbit pointer-events-none absolute h-[380px] w-[380px] opacity-65 sm:h-[490px] sm:w-[490px]"
             >
               <ellipse
                 cx="240"
@@ -285,27 +295,30 @@ export default function App() {
                 ry="168"
                 fill="none"
                 stroke="#4f1f96"
-                strokeOpacity="0.28"
+                strokeOpacity="0.32"
                 strokeWidth="1"
                 strokeDasharray="6 10"
               />
-              <circle cx="240" cy="72" r="3.5" fill="#6e35c7" />
-              <circle cx="445" cy="280" r="2.5" fill="#c06ea8" />
+              <circle cx="240" cy="72" r="4" fill="#6e35c7" />
+              <circle cx="445" cy="280" r="3" fill="#c06ea8" />
             </svg>
 
             {/* Center Arched Hero Portal */}
             <div
-              className="relative z-10 w-[265px] transition-transform duration-300 ease-out sm:w-[320px] md:w-[345px]"
+              className="relative z-10 w-[265px] transition-transform duration-150 ease-out sm:w-[320px] md:w-[345px]"
               style={{
-                transform: `translate3d(${mouse.x * -18}px, ${mouse.y * -14}px, 0)`,
+                transform: `translate3d(${mouse.x * -22}px, ${mouse.y * -16}px, 0)`,
               }}
             >
-              <div className="relative overflow-hidden rounded-t-[180px] rounded-b-[2rem] border border-white/80 bg-white/40 p-2.5 shadow-[0_36px_90px_-24px_rgba(52,16,102,0.42)] backdrop-blur-xl">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-t-[170px] rounded-b-[1.5rem] bg-[#1e0b3a]">
+              <div className="relative overflow-hidden rounded-t-[180px] rounded-b-[2rem] border border-white/85 bg-white/45 p-2.5 shadow-[0_36px_90px_-24px_rgba(52,16,102,0.44)] backdrop-blur-xl">
+                <div className="img-shimmer relative aspect-[3/4] overflow-hidden rounded-t-[170px] rounded-b-[1.5rem]">
                   <img
                     src="/images/hero.webp"
                     alt="Orlune haute joaillerie editorial portrait"
-                    className="h-full w-full object-cover transition-transform duration-1000 hover:scale-105"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#240a4a]/65 via-transparent to-violet-200/15" />
                   <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between text-white">
@@ -332,15 +345,17 @@ export default function App() {
                   meta: `${VAULT_PIECES[1].metal} · ${VAULT_PIECES[1].carat}`,
                 })
               }
-              className="animate-float-slow glass-silk absolute bottom-8 -left-1 z-20 hidden w-40 overflow-hidden rounded-3xl p-2 text-left transition-transform duration-300 hover:scale-105 sm:block sm:w-44 lg:-left-6"
+              className="animate-float-slow glass-silk absolute bottom-8 -left-1 z-20 hidden w-40 overflow-hidden rounded-3xl p-2 text-left transition-transform duration-200 hover:scale-105 sm:block sm:w-44 lg:-left-6"
               style={{
-                transform: `translate3d(${mouse.x * 24}px, ${mouse.y * 18}px, 0)`,
+                transform: `translate3d(${mouse.x * 26}px, ${mouse.y * 18}px, 0)`,
               }}
             >
-              <div className="aspect-square overflow-hidden rounded-2xl bg-[#180a32]">
+              <div className="img-shimmer aspect-square overflow-hidden rounded-2xl">
                 <img
                   src="/images/ring.webp"
                   alt="Solstice Cathedral Ring"
+                  loading="eager"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -363,15 +378,17 @@ export default function App() {
                   meta: `${VAULT_PIECES[2].metal} · ${VAULT_PIECES[2].carat}`,
                 })
               }
-              className="animate-float-reverse glass-silk absolute top-10 -right-1 z-20 hidden w-36 overflow-hidden rounded-3xl p-2 text-left transition-transform duration-300 hover:scale-105 sm:block sm:w-40 lg:-right-4"
+              className="animate-float-reverse glass-silk absolute top-10 -right-1 z-20 hidden w-36 overflow-hidden rounded-3xl p-2 text-left transition-transform duration-200 hover:scale-105 sm:block sm:w-40 lg:-right-4"
               style={{
-                transform: `translate3d(${mouse.x * 28}px, ${mouse.y * -16}px, 0)`,
+                transform: `translate3d(${mouse.x * 30}px, ${mouse.y * -18}px, 0)`,
               }}
             >
-              <div className="aspect-square overflow-hidden rounded-2xl bg-[#180a32]">
+              <div className="img-shimmer aspect-square overflow-hidden rounded-2xl">
                 <img
                   src="/images/earrings.webp"
                   alt="Vespera Tear Earrings"
+                  loading="eager"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -384,10 +401,10 @@ export default function App() {
             </button>
 
             {/* Decorative Star Sparkles */}
-            <StarSpark className="animate-twinkle absolute top-14 left-12 h-6 w-6 text-violet-800/70" />
+            <StarSpark className="animate-twinkle absolute top-14 left-12 h-6 w-6 text-violet-800/75" />
             <StarSpark
-              className="animate-twinkle absolute right-14 bottom-12 h-5 w-5 text-fuchsia-500/80"
-              style={{ animationDelay: '1.6s' }}
+              className="animate-twinkle absolute right-14 bottom-12 h-5 w-5 text-fuchsia-500/85"
+              style={{ animationDelay: '1.1s' }}
             />
           </div>
         </div>
@@ -443,29 +460,31 @@ export default function App() {
                   meta: `Chapter ${world.index} · ${world.pieceCount}`,
                 })
               }
-              className={`reveal group cursor-pointer overflow-hidden rounded-[2rem] border border-white/80 bg-white/50 shadow-[0_26px_70px_-28px_rgba(45,13,89,0.3)] backdrop-blur-md ${world.span}`}
+              className={`reveal reveal-d${(idx % 3) + 1} group cursor-pointer overflow-hidden rounded-[2rem] border border-white/80 bg-white/50 shadow-[0_26px_70px_-28px_rgba(45,13,89,0.3)] backdrop-blur-md ${world.span}`}
             >
-              <div className={`relative w-full overflow-hidden bg-[#1a0b34] ${idx < 2 ? 'aspect-[16/10]' : 'aspect-[4/5]'}`}>
+              <div className={`img-shimmer relative w-full overflow-hidden ${idx < 2 ? 'aspect-[16/10]' : 'aspect-[4/5]'}`}>
                 <img
                   src={world.image}
                   alt={world.title}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16082d]/85 via-[#16082d]/15 to-transparent transition-opacity duration-500" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16082d]/85 via-[#16082d]/15 to-transparent transition-opacity duration-300" />
 
                 {/* Top Floating Badge */}
                 <div className="absolute top-5 right-5 left-5 flex items-center justify-between">
                   <span className="rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-[10px] font-medium tracking-[0.22em] text-white uppercase backdrop-blur-md">
                     {world.tag}
                   </span>
-                  <span className="font-display text-2xl italic text-white/80">
+                  <span className="font-display text-2xl italic text-white/85">
                     {world.index}
                   </span>
                 </div>
 
                 {/* Bottom Glass Caption */}
                 <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4">
-                  <div className="text-white">
+                  <div className="text-white transition-transform duration-300 group-hover:-translate-y-0.5">
                     <p className="text-[10px] tracking-[0.22em] text-violet-200/85 uppercase">
                       {world.pieceCount}
                     </p>
@@ -476,7 +495,7 @@ export default function App() {
                       {world.subtitle}
                     </p>
                   </div>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-violet-950">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all duration-200 group-hover:scale-110 group-hover:bg-white group-hover:text-violet-950">
                     <Eye className="h-4 w-4" />
                   </span>
                 </div>
@@ -496,7 +515,7 @@ export default function App() {
         {/* Ambient Piece-Reactive Halo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px] transition-all duration-700"
+          className="animate-glow-pulse pointer-events-none absolute top-1/2 left-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px] transition-colors duration-500"
           style={{ background: currentPiece.glow }}
         />
 
@@ -504,7 +523,7 @@ export default function App() {
         <svg
           viewBox="0 0 600 600"
           aria-hidden="true"
-          className="animate-orbit-fast pointer-events-none absolute top-1/2 left-1/2 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 opacity-20"
+          className="animate-orbit-fast pointer-events-none absolute top-1/2 left-1/2 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 opacity-22"
         >
           <circle cx="300" cy="300" r="245" fill="none" stroke="#c8b0ff" strokeWidth="0.8" strokeDasharray="4 14" />
           <polygon points="300,60 540,300 300,540 60,300" fill="none" stroke="#e4d4ff" strokeWidth="0.7" />
@@ -528,9 +547,9 @@ export default function App() {
                 <button
                   key={piece.id}
                   onClick={() => setActiveVault(i)}
-                  className={`rounded-full px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 ${
+                  className={`rounded-full px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-200 ${
                     activeVault === i
-                      ? 'bg-white text-[#1a0b38] shadow-[0_0_32px_rgba(200,176,255,0.5)]'
+                      ? 'scale-[1.03] bg-white text-[#1a0b38] shadow-[0_0_32px_rgba(200,176,255,0.55)]'
                       : 'border border-violet-200/20 bg-white/5 text-violet-200/80 hover:bg-white/15'
                   }`}
                 >
@@ -548,15 +567,16 @@ export default function App() {
             {/* Image Showcase */}
             <div className="lg:col-span-6">
               <div className="glass-velvet relative mx-auto max-w-[500px] overflow-hidden rounded-[2.5rem] p-3">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#120726]">
+                <div className="img-shimmer relative aspect-[4/5] overflow-hidden rounded-[2rem]">
                   <img
                     src={currentPiece.image}
                     alt={currentPiece.name}
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120726]/75 via-transparent to-transparent" />
                   <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between">
-                    <span className="rounded-full border border-white/25 bg-black/30 px-3.5 py-1 text-[10px] tracking-[0.22em] text-violet-100 uppercase backdrop-blur-md">
+                    <span className="rounded-full border border-white/25 bg-black/35 px-3.5 py-1 text-[10px] tracking-[0.22em] text-violet-100 uppercase backdrop-blur-md">
                       {currentPiece.origin}
                     </span>
                     <button
@@ -569,7 +589,7 @@ export default function App() {
                           meta: `${currentPiece.metal} · ${currentPiece.carat}`,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-[10px] font-medium tracking-[0.18em] text-[#1a0b38] uppercase transition hover:bg-white"
+                      className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-1.5 text-[10px] font-medium tracking-[0.18em] text-[#1a0b38] uppercase transition hover:scale-105 hover:bg-white"
                     >
                       Inspect <ArrowUpRight className="h-3 w-3" />
                     </button>
@@ -595,13 +615,13 @@ export default function App() {
 
               {/* Spec Grid */}
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="glass-velvet rounded-2xl p-4">
+                <div className="glass-velvet rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5">
                   <p className="text-[10px] tracking-[0.22em] text-violet-300/70 uppercase">
                     Alloy Structure
                   </p>
                   <p className="mt-1.5 text-sm font-medium text-white">{currentPiece.metal}</p>
                 </div>
-                <div className="glass-velvet rounded-2xl p-4">
+                <div className="glass-velvet rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5">
                   <p className="text-[10px] tracking-[0.22em] text-violet-300/70 uppercase">
                     Primary Stone
                   </p>
@@ -625,7 +645,7 @@ export default function App() {
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full transition-all duration-700"
+                        className="h-full rounded-full transition-all duration-500 ease-out"
                         style={{
                           width: `${bar.value}%`,
                           background: `linear-gradient(90deg, #8a56e8, ${currentPiece.accent}, #ffffff)`,
@@ -676,7 +696,7 @@ export default function App() {
         </div>
 
         <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
-          {LOOKBOOK_FRAMES.map((frame) => (
+          {LOOKBOOK_FRAMES.map((frame, idx) => (
             <article
               key={frame.id}
               onClick={() =>
@@ -688,16 +708,18 @@ export default function App() {
                 })
               }
               data-cursor="interactive"
-              className={`reveal group cursor-pointer ${frame.offsetClass ?? ''}`}
+              className={`reveal reveal-d${(idx % 3) + 1} group cursor-pointer ${frame.offsetClass ?? ''}`}
             >
-              <div className="glass-silk overflow-hidden rounded-[2rem] p-2.5 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_32px_70px_-24px_rgba(59,18,110,0.34)]">
-                <div className={`relative overflow-hidden rounded-[1.5rem] bg-[#1b0b34] ${frame.aspect}`}>
+              <div className="glass-silk overflow-hidden rounded-[2rem] p-2.5 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_32px_70px_-24px_rgba(59,18,110,0.34)]">
+                <div className={`img-shimmer relative overflow-hidden rounded-[1.5rem] ${frame.aspect}`}>
                   <img
                     src={frame.image}
                     alt={frame.title}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-106"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190933]/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190933]/70 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className="absolute top-4 left-4 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[9px] font-medium tracking-[0.22em] text-white uppercase backdrop-blur-md">
                     {frame.edition}
                   </span>
@@ -705,7 +727,7 @@ export default function App() {
                 <div className="px-3 pt-4 pb-2">
                   <div className="flex items-center justify-between">
                     <h3 className="font-display text-2xl text-violet-950">{frame.title}</h3>
-                    <ArrowUpRight className="h-4 w-4 text-violet-700 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-4 w-4 text-violet-700 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-violet-900/70">
                     {frame.caption}
@@ -723,7 +745,7 @@ export default function App() {
       <footer className="relative overflow-hidden bg-[#100622] pt-24 pb-10 text-violet-100">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 h-[380px] w-[780px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]"
+          className="animate-glow-pulse pointer-events-none absolute -top-28 left-1/2 h-[380px] w-[780px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[110px]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10">
@@ -739,10 +761,10 @@ export default function App() {
 
             <a
               href="#top"
-              className="group inline-flex items-center gap-3 rounded-full border border-violet-200/25 bg-white/10 px-6 py-3.5 text-xs font-medium tracking-[0.22em] text-white uppercase backdrop-blur-md transition hover:bg-white hover:text-[#14082b]"
+              className="btn-sheen group inline-flex items-center gap-3 rounded-full border border-violet-200/25 bg-white/10 px-6 py-3.5 text-xs font-medium tracking-[0.22em] text-white uppercase backdrop-blur-md transition duration-200 hover:bg-white hover:text-[#14082b]"
             >
               Back to Zenith
-              <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+              <ArrowUp className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
             </a>
           </div>
 
