@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-moda.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-moda-italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-italic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --silk-bg: #f5f0ff;
+  --silk-mid: #ebe1ff;
+  --silk-pearl: #fcfaff;
+  --plum-deep: #0f0720;
+  --plum-velvet: #1a0c38;
+  --amethyst: #3b126e;
+  --amethyst-bright: #6e35c7;
+  --lilac-glow: #c8b0ff;
+  --rose-pearl: #f3d0e6;
+  --platinum: #e7dff7;
+  --ink-primary: #1b0b34;
+  --ink-muted: #5b4879;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--silk-bg);
+    color: var(--ink-primary);
+    font-family: 'Jost', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background:
+      radial-gradient(ellipse 90% 60% at 15% 10%, rgba(209, 184, 255, 0.55) 0%, transparent 60%),
+      radial-gradient(ellipse 75% 55% at 88% 12%, rgba(244, 206, 232, 0.45) 0%, transparent 60%),
+      linear-gradient(180deg, #f8f4ff 0%, #efe7ff 45%, #f5f0ff 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #4b1d8c;
+    color: #f8f4ff;
+  }
+}
+
+.font-display {
+  font-family: 'Bodoni Moda', Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: 'Jost', system-ui, sans-serif;
+}
+
+/* Silk frosted glass */
+.glass-silk {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(241, 232, 255, 0.52) 55%,
+    rgba(250, 236, 247, 0.62) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 60px -24px rgba(59, 18, 110, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-velvet {
+  background: linear-gradient(
+    145deg,
+    rgba(46, 22, 92, 0.68) 0%,
+    rgba(20, 10, 44, 0.82) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(208, 184, 255, 0.2);
+  box-shadow:
+    0 24px 70px -28px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Animated iridescent text */
+.text-iridescent {
+  background: linear-gradient(
+    120deg,
+    #2d0d59 0%,
+    #6a2ec4 32%,
+    #9f6cff 52%,
+    #b66aa8 74%,
+    #2d0d59 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 8s linear infinite;
+}
+
+.text-pearl-shimmer {
+  background: linear-gradient(
+    120deg,
+    #f9f5ff 0%,
+    #d4bfff 35%,
+    #f7d6ea 65%,
+    #ffffff 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 9s linear infinite;
+}
+
+/* Ambient keyframes */
+@keyframes shimmerFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(1.2deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-1.5deg); }
+}
+
+@keyframes orbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes auroraDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -28px) scale(1.08); }
+  66% { transform: translate(-32px, 24px) scale(0.95); }
+}
+
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(34px);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes vaultEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(18px) rotateY(-8deg);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 8.5s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: orbitSpinReverse 26s linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 36s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+.animate-vault-enter {
+  animation: vaultEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Holographic sheen overlay on tilted cards */
+.holo-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.holo-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.42),
+    rgba(201, 177, 255, 0.16) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s ease;
+}
+
+.holo-card:hover::after {
+  opacity: 1;
+}
+
+/* Custom sleek range input for prism dial */
+input[type='range'].prism-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4b1d8c, #a77bff, #f2b7dc, #7cc6ff, #4b1d8c);
+  outline: none;
+}
+
+input[type='range'].prism-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #6e35c7;
+  box-shadow: 0 0 24px rgba(155, 107, 255, 0.8), 0 4px 12px rgba(27, 11, 52, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+input[type='range'].prism-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].prism-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #6e35c7;
+  box-shadow: 0 0 24px rgba(155, 107, 255, 0.8);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
