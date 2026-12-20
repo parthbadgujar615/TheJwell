@@ -38,6 +38,20 @@ export default function App() {
     });
   }, []);
 
+  // Lock body scroll & handle Escape when mobile drawer is open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
   // Scroll tracking & fast IntersectionObserver reveal
   useEffect(() => {
     const onScroll = () => {
@@ -149,39 +163,96 @@ export default function App() {
             <button
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-900/15 bg-white/60 text-violet-950 md:hidden"
+              aria-expanded={menuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-900/15 bg-white/80 text-violet-950 shadow-sm transition active:scale-95 md:hidden"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </nav>
+      </header>
 
-        {/* Mobile Menu Dropdown */}
-        {menuOpen && (
-          <div className="animate-vault-enter glass-silk mx-auto mt-2.5 max-w-6xl rounded-3xl p-4 md:hidden">
-            <div className="flex flex-col gap-1.5">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
+      {/* Proper Full-Height Mobile Side Drawer (zero overlap / zero bleed) */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-[95] md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          {/* Solid frosted dark scrim */}
+          <div
+            onClick={() => setMenuOpen(false)}
+            className="animate-fade-in fixed inset-0 bg-[#0d051c]/65 backdrop-blur-sm"
+          />
+
+          {/* Right slide-in panel */}
+          <aside className="animate-drawer-in fixed top-0 right-0 bottom-0 flex w-[84vw] max-w-[330px] flex-col justify-between border-l border-violet-200/60 bg-gradient-to-b from-[#faf7ff] via-[#f2ebff] to-[#e9ddff] p-6 shadow-[-24px_0_70px_-16px_rgba(16,6,34,0.5)]">
+            <div>
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between border-b border-violet-900/10 pb-5">
+                <div className="flex items-center gap-2.5 text-violet-950">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#240a4a] text-violet-100">
+                    <Gem className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="font-display text-lg font-medium tracking-[0.16em]">
+                    ORLUNE
+                  </span>
+                </div>
+                <button
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-sm font-medium tracking-[0.2em] text-violet-950 uppercase transition hover:bg-white/60"
+                  aria-label="Close menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-900/15 bg-white text-violet-950 shadow-sm transition active:scale-95"
                 >
-                  {link.label}
-                </a>
-              ))}
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Numbered Navigation Links */}
+              <nav className="mt-6 flex flex-col gap-2">
+                {NAV_LINKS.map((link, idx) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between rounded-2xl border border-transparent bg-white/55 px-4 py-3.5 text-violet-950 transition hover:border-violet-300/70 hover:bg-white active:scale-[0.98]"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-display text-sm italic text-violet-600">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-sm font-medium tracking-[0.12em] uppercase">
+                        {link.label}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-violet-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                ))}
+              </nav>
+
+              {/* Drawer CTA */}
               <a
                 href="#vault"
                 onClick={() => setMenuOpen(false)}
-                className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#240a4a] px-5 py-3 text-xs font-medium tracking-[0.2em] text-violet-50 uppercase"
+                className="btn-sheen mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#210945] px-5 py-3.5 text-xs font-medium tracking-[0.18em] text-white uppercase shadow-[0_14px_30px_-10px_rgba(33,9,69,0.55)]"
               >
-                Enter Vault
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                Enter The Vault
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
-          </div>
-        )}
-      </header>
+
+            {/* Drawer Footer */}
+            <div className="border-t border-violet-900/10 pt-5">
+              <p className="font-display text-base italic text-violet-900">
+                Haute Joaillerie in Silk &amp; Light
+              </p>
+              <p className="mt-1 text-[11px] font-medium tracking-[0.14em] text-violet-800/60 uppercase">
+                Nocturne Collection · 2026
+              </p>
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* ================================================================
           HERO — SILK LAVENDER, ORBITAL LIGHT & FLOATING JEWEL PORTALS
@@ -234,18 +305,18 @@ export default function App() {
               Autumn / Nocturne Atelier
             </div>
 
-            <h1 className="font-display animate-hero-rise delay-1 relative mt-6 text-[clamp(2.65rem,11.2vw,6.4rem)] leading-[0.96] font-normal tracking-[-0.025em] text-[#1c0938] sm:mt-7 sm:leading-[0.95]">
+            <h1 className="font-display animate-hero-rise delay-1 relative mt-6 text-[clamp(2.7rem,10.8vw,6.2rem)] leading-[0.98] font-medium tracking-[-0.02em] text-[#1c0938] sm:mt-7 sm:leading-[0.96]">
               <span className="block">Jewellery</span>
               <span className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0 sm:gap-4">
-                <em className="text-iridescent font-normal italic">draped</em>
-                <span className="font-sans-ui text-base font-light tracking-[0.2em] text-violet-900/65 uppercase sm:text-xl sm:tracking-[0.22em]">
+                <em className="text-iridescent font-medium italic">draped</em>
+                <span className="font-sans-ui text-sm font-normal tracking-[0.16em] text-violet-900/70 uppercase sm:text-lg sm:tracking-[0.2em]">
                   in silk
                 </span>
               </span>
               <span className="block">&amp; refracted light.</span>
             </h1>
 
-            <p className="animate-hero-rise delay-2 mt-5 max-w-lg text-sm leading-relaxed text-violet-950/75 sm:mt-7 sm:text-lg">
+            <p className="animate-hero-rise delay-2 mt-5 max-w-lg text-[15px] leading-relaxed font-normal text-violet-950/80 sm:mt-7 sm:text-lg">
               Forget warm clichés. ORLUNE reimagines haute joaillerie in iridescent lavender
               velvet, brushed platinum, and D-flawless fire engineered for twilight motion.
             </p>

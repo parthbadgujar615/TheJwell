@@ -58,12 +58,15 @@
 
   body {
     overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.55;
     background:
       radial-gradient(ellipse 90% 60% at 15% 10%, rgba(209, 184, 255, 0.55) 0%, transparent 60%),
       radial-gradient(ellipse 75% 55% at 88% 12%, rgba(244, 206, 232, 0.45) 0%, transparent 60%),
       linear-gradient(180deg, #f8f4ff 0%, #efe7ff 45%, #f5f0ff 100%);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
@@ -74,10 +77,36 @@
 
 .font-display {
   font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
 }
 
 .font-sans-ui {
   font-family: 'Jost', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out forwards;
 }
 
 /* Silk frosted glass */
