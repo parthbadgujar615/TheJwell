@@ -36,21 +36,21 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
       aria-modal="true"
       aria-label={item.title}
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0d061c]/80 p-4 backdrop-blur-xl sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0d061c]/82 p-3 backdrop-blur-xl sm:p-8"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-vault-enter relative grid w-full max-w-4xl overflow-hidden rounded-[2rem] border border-violet-200/20 bg-[#170b30] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] md:grid-cols-12"
+        className="animate-vault-enter relative grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[1.75rem] border border-violet-200/20 bg-[#170b30] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] sm:rounded-[2rem] md:grid-cols-12 md:overflow-hidden"
       >
         <button
           onClick={onClose}
           aria-label="Close preview"
-          className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:scale-105 hover:bg-white/25"
+          className="fixed top-6 right-6 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#170b30]/75 text-white backdrop-blur-md transition hover:scale-105 hover:bg-white/25 md:absolute md:top-4 md:right-4"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative aspect-[4/5] bg-[#120826] md:col-span-7 md:aspect-auto md:min-h-[480px]">
+        <div className="relative aspect-[4/3] bg-[#120826] md:col-span-7 md:aspect-auto md:min-h-[480px]">
           <img
             src={item.image}
             alt={item.title}
@@ -59,7 +59,7 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#170b30]/80 via-transparent to-transparent" />
         </div>
 
-        <div className="flex flex-col justify-center p-8 text-violet-50 md:col-span-5 md:p-10">
+        <div className="flex flex-col justify-center p-6 text-violet-50 sm:p-8 md:col-span-5 md:p-10">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-violet-300/25 bg-violet-400/10 px-3.5 py-1 text-[10px] tracking-[0.24em] text-violet-200 uppercase">
             <Sparkles className="h-3 w-3" />
             {item.tag}

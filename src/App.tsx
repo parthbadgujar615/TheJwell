@@ -158,8 +158,8 @@ export default function App() {
 
         {/* Mobile Menu Dropdown */}
         {menuOpen && (
-          <div className="animate-vault-enter glass-silk mx-auto mt-2.5 max-w-6xl rounded-3xl p-5 md:hidden">
-            <div className="flex flex-col gap-3">
+          <div className="animate-vault-enter glass-silk mx-auto mt-2.5 max-w-6xl rounded-3xl p-4 md:hidden">
+            <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -170,6 +170,14 @@ export default function App() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="#vault"
+                onClick={() => setMenuOpen(false)}
+                className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#240a4a] px-5 py-3 text-xs font-medium tracking-[0.2em] text-violet-50 uppercase"
+              >
+                Enter Vault
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         )}
@@ -182,7 +190,7 @@ export default function App() {
         id="top"
         ref={heroRef}
         onMouseMove={onHeroMove}
-        className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20 lg:pt-32"
+        className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32"
       >
         {/* Layered Silk Aurora Blobs */}
         <div
@@ -218,35 +226,35 @@ export default function App() {
           </defs>
         </svg>
 
-        <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
+        <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Typography */}
           <div className="lg:col-span-6">
-            <div className="animate-hero-rise inline-flex items-center gap-2.5 rounded-full border border-violet-800/15 bg-white/70 px-4 py-1.5 text-[11px] font-medium tracking-[0.26em] text-violet-900 uppercase backdrop-blur-md">
+            <div className="animate-hero-rise inline-flex items-center gap-2.5 rounded-full border border-violet-800/15 bg-white/70 px-3.5 py-1.5 text-[10px] font-medium tracking-[0.22em] text-violet-900 uppercase backdrop-blur-md sm:px-4 sm:text-[11px] sm:tracking-[0.26em]">
               <Sparkles className="h-3.5 w-3.5 text-violet-700" />
               Autumn / Nocturne Atelier
             </div>
 
-            <h1 className="font-display animate-hero-rise delay-1 relative mt-7 text-[clamp(3.3rem,7.2vw,6.4rem)] leading-[0.95] font-normal tracking-[-0.025em] text-[#1c0938]">
+            <h1 className="font-display animate-hero-rise delay-1 relative mt-6 text-[clamp(2.65rem,11.2vw,6.4rem)] leading-[0.96] font-normal tracking-[-0.025em] text-[#1c0938] sm:mt-7 sm:leading-[0.95]">
               <span className="block">Jewellery</span>
-              <span className="mt-1 flex items-baseline gap-4">
+              <span className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0 sm:gap-4">
                 <em className="text-iridescent font-normal italic">draped</em>
-                <span className="font-sans-ui text-lg font-light tracking-[0.22em] text-violet-900/65 uppercase sm:text-xl">
+                <span className="font-sans-ui text-base font-light tracking-[0.2em] text-violet-900/65 uppercase sm:text-xl sm:tracking-[0.22em]">
                   in silk
                 </span>
               </span>
               <span className="block">&amp; refracted light.</span>
             </h1>
 
-            <p className="animate-hero-rise delay-2 mt-7 max-w-lg text-base leading-relaxed text-violet-950/75 sm:text-lg">
+            <p className="animate-hero-rise delay-2 mt-5 max-w-lg text-sm leading-relaxed text-violet-950/75 sm:mt-7 sm:text-lg">
               Forget warm clichés. ORLUNE reimagines haute joaillerie in iridescent lavender
               velvet, brushed platinum, and D-flawless fire engineered for twilight motion.
             </p>
 
             {/* CTA Pair */}
-            <div className="animate-hero-rise delay-3 mt-10 flex flex-wrap items-center gap-4">
+            <div className="animate-hero-rise delay-3 mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#vault"
-                className="btn-sheen group inline-flex items-center gap-3 rounded-full bg-[#210945] px-8 py-4 text-xs font-medium tracking-[0.22em] text-white uppercase shadow-[0_20px_44px_-14px_rgba(33,9,69,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3a1572]"
+                className="btn-sheen group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#210945] px-7 py-3.5 text-xs font-medium tracking-[0.22em] text-white uppercase shadow-[0_20px_44px_-14px_rgba(33,9,69,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3a1572] sm:w-auto sm:px-8 sm:py-4"
               >
                 Explore The Vault
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -254,7 +262,7 @@ export default function App() {
 
               <a
                 href="#prism"
-                className="btn-sheen glass-silk inline-flex items-center gap-2.5 rounded-full px-7 py-4 text-xs font-medium tracking-[0.2em] text-violet-950 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95"
+                className="btn-sheen glass-silk inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-violet-950 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95 sm:w-auto sm:py-4"
               >
                 <Sparkles className="h-3.5 w-3.5 text-violet-700" />
                 Optical Prism Lab
@@ -262,7 +270,7 @@ export default function App() {
             </div>
 
             {/* Minimal Editorial Spec Strip */}
-            <div className="animate-hero-rise delay-4 mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-violet-900/12 pt-6">
+            <div className="animate-hero-rise delay-4 mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-violet-900/12 pt-5 sm:mt-12 sm:gap-6 sm:pt-6">
               {[
                 { val: '57', label: 'Cut Facets' },
                 { val: '950', label: 'Platinum' },
@@ -281,12 +289,12 @@ export default function App() {
           </div>
 
           {/* Right Layered 3D Orbital Showcase */}
-          <div className="animate-hero-portal relative flex min-h-[460px] items-center justify-center sm:min-h-[540px] lg:col-span-6">
+          <div className="animate-hero-portal relative flex flex-col items-center justify-center sm:min-h-[540px] lg:col-span-6">
             {/* Rotating Orbital Halo Ring */}
             <svg
               viewBox="0 0 480 480"
               aria-hidden="true"
-              className="animate-orbit pointer-events-none absolute h-[380px] w-[380px] opacity-65 sm:h-[490px] sm:w-[490px]"
+              className="animate-orbit pointer-events-none absolute top-0 h-[310px] w-[310px] opacity-65 sm:top-auto sm:h-[490px] sm:w-[490px]"
             >
               <ellipse
                 cx="240"
@@ -400,6 +408,63 @@ export default function App() {
               </div>
             </button>
 
+            {/* Mobile-only compact dual jewel strip */}
+            <div className="mt-5 grid w-full max-w-[330px] grid-cols-2 gap-3 sm:hidden">
+              <button
+                onClick={() =>
+                  setLightbox({
+                    title: VAULT_PIECES[1].name,
+                    tag: VAULT_PIECES[1].frenchTag,
+                    image: VAULT_PIECES[1].image,
+                    description: VAULT_PIECES[1].note,
+                    meta: `${VAULT_PIECES[1].metal} · ${VAULT_PIECES[1].carat}`,
+                  })
+                }
+                className="glass-silk flex items-center gap-2.5 rounded-2xl p-2 text-left active:scale-95"
+              >
+                <img
+                  src="/images/ring.webp"
+                  alt="Solstice Ring"
+                  loading="eager"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-xl object-cover"
+                />
+                <div className="min-w-0">
+                  <p className="text-[8px] font-medium tracking-[0.18em] text-violet-800/70 uppercase">
+                    Solitaire
+                  </p>
+                  <p className="font-display truncate text-xs text-violet-950">Solstice</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() =>
+                  setLightbox({
+                    title: VAULT_PIECES[2].name,
+                    tag: VAULT_PIECES[2].frenchTag,
+                    image: VAULT_PIECES[2].image,
+                    description: VAULT_PIECES[2].note,
+                    meta: `${VAULT_PIECES[2].metal} · ${VAULT_PIECES[2].carat}`,
+                  })
+                }
+                className="glass-silk flex items-center gap-2.5 rounded-2xl p-2 text-left active:scale-95"
+              >
+                <img
+                  src="/images/earrings.webp"
+                  alt="Vespera Drops"
+                  loading="eager"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-xl object-cover"
+                />
+                <div className="min-w-0">
+                  <p className="text-[8px] font-medium tracking-[0.18em] text-violet-800/70 uppercase">
+                    Lumière
+                  </p>
+                  <p className="font-display truncate text-xs text-violet-950">Vespera</p>
+                </div>
+              </button>
+            </div>
+
             {/* Decorative Star Sparkles */}
             <StarSpark className="animate-twinkle absolute top-14 left-12 h-6 w-6 text-violet-800/75" />
             <StarSpark
@@ -430,7 +495,7 @@ export default function App() {
       {/* ================================================================
           PRISM WORLDS — ASYMMETRIC HOLOGRAPHIC TILT GALLERY
       ================================================================ */}
-      <section id="worlds" className="relative mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+      <section id="worlds" className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32">
         <div className="reveal mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-medium tracking-[0.26em] text-violet-800/75 uppercase">
@@ -510,7 +575,7 @@ export default function App() {
       ================================================================ */}
       <section
         id="vault"
-        className="relative overflow-hidden bg-gradient-to-b from-[#120728] via-[#1a0b38] to-[#0f0621] py-24 text-violet-50 md:py-32"
+        className="relative overflow-hidden bg-gradient-to-b from-[#120728] via-[#1a0b38] to-[#0f0621] py-16 text-violet-50 sm:py-24 md:py-32"
       >
         {/* Ambient Piece-Reactive Halo */}
         <div
@@ -542,12 +607,12 @@ export default function App() {
             </div>
 
             {/* Selector Tabs */}
-            <div className="flex flex-wrap gap-2">
+            <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
               {VAULT_PIECES.map((piece, i) => (
                 <button
                   key={piece.id}
                   onClick={() => setActiveVault(i)}
-                  className={`rounded-full px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-200 ${
+                  className={`shrink-0 rounded-full px-4 py-2.5 text-[10px] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-all duration-200 sm:px-5 sm:text-[11px] sm:tracking-[0.2em] ${
                     activeVault === i
                       ? 'scale-[1.03] bg-white text-[#1a0b38] shadow-[0_0_32px_rgba(200,176,255,0.55)]'
                       : 'border border-violet-200/20 bg-white/5 text-violet-200/80 hover:bg-white/15'
@@ -685,7 +750,7 @@ export default function App() {
       {/* ================================================================
           STAGGERED EDITORIAL LOOKBOOK
       ================================================================ */}
-      <section id="lookbook" className="relative mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+      <section id="lookbook" className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 md:px-10 md:py-32">
         <div className="reveal mb-14 max-w-2xl">
           <p className="text-[11px] font-medium tracking-[0.26em] text-violet-800/75 uppercase">
             Maison Lookbook · Visual Plates
@@ -782,7 +847,7 @@ export default function App() {
           {/* Monumental Edge-to-Edge Watermark */}
           <div
             aria-hidden="true"
-            className="font-display pointer-events-none mt-12 select-none text-center text-[clamp(4.5rem,18vw,15rem)] leading-[0.82] tracking-[0.12em] text-white/[0.045]"
+            className="font-display pointer-events-none mt-10 select-none text-center text-[clamp(3.2rem,19vw,15rem)] leading-[0.84] tracking-[0.1em] text-white/[0.045] sm:mt-12 sm:tracking-[0.12em]"
           >
             ORLUNE
           </div>
